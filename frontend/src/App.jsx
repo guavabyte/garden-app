@@ -130,7 +130,7 @@ function App() {
 
 // Partial update (PATCH) - example: decrement quantity by 1 without full edit form
   async function handleQuantDec(plant) {
-    if (plant.quantity <= 0) return;
+    if (plant.quantity <= 1) return;
     try {
       const res = await fetch(`${API_BASE}/plants/${plant.id}`, {
         method: 'PATCH',
