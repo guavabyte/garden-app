@@ -1,0 +1,38 @@
+.page-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+}
+
+.item {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    /* background-color: rgb(167, 128, 154); */
+    background-color: rgb(221, 207, 135);
+}
+
+.list {
+    padding: 0;    
+    list-style: none;
+    
+}
+
+.non-editing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: sans-serif;
+    
+}
+
+body {
+    background-color: rgb(171, 187, 162);
+}

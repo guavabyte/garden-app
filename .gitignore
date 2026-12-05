@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+# Node / React
+node_modules/
+build/
+dist/
+
+# Database (keep your personal data out)
+*.db
+*.sqlite3
+
+# OS / editor
+.DS_Store
+.vscode/
