@@ -4,16 +4,17 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from database import engine, get_db
+import os
 
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
+origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-    ],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

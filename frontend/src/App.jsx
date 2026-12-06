@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 function App() {
   const [plants, setPlants] = useState([]);
@@ -123,45 +123,6 @@ function App() {
       if (!res.ok) throw new Error(`Failed to update plant: ${res.status}`);
       const updatedPlant = await res.json();
       setPlants((prev) => prev.map((p) => (p.id === plant.id ? updatedPlant : p)));
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  // Partial update (PATCH) - example: bump quantity by 1 without full edit form
-  async function handleQuantInc(plant) {
-    try {
-      const res = await fetch(`${API_BASE}/plants/${plant.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ quantity: plant.quantity + 1 }),
-      });
-      if (!res.ok) throw new Error(`Failed to update plant: ${res.status}`);
-      const updatedPlant = await res.json();
-
-      setPlants((prev) =>
-        prev.map((p) => (p.id === plant.id ? updatedPlant : p))
-      );
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  // Partial update (PATCH) - example: decrement quantity by 1 without full edit form
-  async function handleQuantDec(plant) {
-    if (plant.quantity <= 1) return;
-    try {
-      const res = await fetch(`${API_BASE}/plants/${plant.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ quantity: plant.quantity - 1 }),
-      });
-      if (!res.ok) throw new Error(`Failed to update plant: ${res.status}`);
-      const updatedPlant = await res.json();
-
-      setPlants((prev) =>
-        prev.map((p) => (p.id === plant.id ? updatedPlant : p))
-      );
     } catch (err) {
       setError(err.message);
     }
