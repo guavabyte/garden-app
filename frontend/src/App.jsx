@@ -197,7 +197,7 @@ function App() {
                   <span>
                     <em>{plant.genus} {plant.species}</em> — {plant.quantity} total
                   </span>
-                  <span>
+                  <span className='plant-buttons'>
                     <button onClick={() => changeQuantity(plant, 1)}>+1</button>
                     <button onClick={() => changeQuantity(plant, -1)} disabled={plant.quantity <= 1}>-1</button>
                     <button onClick={() => startEditing(plant)}>Edit</button>
