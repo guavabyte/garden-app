@@ -19,13 +19,9 @@ Base = declarative_base()
 
 def get_db():
 
-        # create a brand new database session
         db = SessionLocal()
 
         try:
-                # give session to API endpoint
                 yield db
         finally:
-                # this always runs, even if an exception occurs
-                # closing sessions is v important b/c it releases database resources
-                db.close()
+                db.close() # always release the session, even if the request errored

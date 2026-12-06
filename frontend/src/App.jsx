@@ -15,23 +15,15 @@ function App() {
   const [editForm, setEditForm] = useState({ genus: '', species: '', quantity: '' });
 
   useEffect(() => {
-    fetchPlants();
+    fetch(`${API_BASE}/plants`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to fetch plants: ${res.status}`);
+        return res.json();
+      })
+      .then((data) => setPlants(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
   }, []);
-
-  async function fetchPlants() {
-    try {
-      setLoading(true);
-      const res = await fetch(`${API_BASE}/plants`);
-      if (!res.ok) throw new Error(`Failed to fetch plants: ${res.status}`);
-      const data = await res.json();
-      setPlants(data);
-      setError(null);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function handleCreate(e) {
     e.preventDefault();
@@ -129,18 +121,17 @@ function App() {
   }
 
   return (
-    <div className='body' >
-      <h1>My Garden</h1>
-
+    <div className='container' >
+      <h1 className="page-title">My Garden</h1>
 
       {error && (
-        <div style={{ color: "red", marginBottom: "1rem" }}>
+        <div className='error-message'>
           Error: {error}
         </div>
       )}
 
       {/* Create form */}
-      <form onSubmit={handleCreate} style={{ marginBottom: "2rem" }}>
+      <form className='add-form' onSubmit={handleCreate}>
         <h2>Add a Plant</h2>
         <input
           type="text"
