@@ -1,14 +1,26 @@
+:root {
+  --bg: #EFE3BC;
+  --card: #FFFDF7;
+  --border: #DDCE9E;
+  --text: #1F2A1C;
+  --green: #3E6B39;
+  --green-dark: #2E4A2B;
+  --terracotta: #9A3F22;
+  --terracotta-bg: #F8E6DD;
+}
+
 .page-title {
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-family: Georgia, 'Times New Roman', serif;
     text-align: center;
+    color: var(--green-dark);
 }
 
 .item {
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
     padding: 0.75rem;
     margin-bottom: 0.5rem;
-    background-color: rgb(221, 207, 135);
 }
 
 .list {
@@ -33,14 +45,58 @@
 }
 
 .error-message {
-    color: red;
-    margin-bottom: 1rem;
+  color: var(--terracotta);
+  background: var(--terracotta-bg);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .add-form {
     margin-bottom: 2rem;
 }
 
+.add-form button {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+input {
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.delete-button {
+  color: var(--terracotta);
+}
+
 body {
-    background-color: rgb(171, 187, 162);
+    background-color: var(--bg);
+    color: var(--text);
 }

@@ -126,32 +126,34 @@ function App() {
 
       {error && (
         <div className='error-message'>
-          Error: {error}
+          {error}
         </div>
       )}
 
       {/* Create form */}
       <form className='add-form' onSubmit={handleCreate}>
         <h2>Add a Plant</h2>
-        <input
-          type="text"
-          placeholder="Genus"
-          value={form.genus}
-          onChange={(e) => setForm({ ...form, genus: e.target.value })}
-        />
-        <input
-          type="text"
-          placeholder="Species"
-          value={form.species}
-          onChange={(e) => setForm({ ...form, species: e.target.value })}
-        />
-        <input
-          type="number"
-          placeholder="Quantity"
-          value={form.quantity}
-          onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-        />
-        <button type="submit">Add Plant</button>
+        <div className="form-row">
+          <input
+            type="text"
+            placeholder="Genus"
+            value={form.genus}
+            onChange={(e) => setForm({ ...form, genus: e.target.value })}
+          />
+          <input
+            type="text"
+            placeholder="Species"
+            value={form.species}
+            onChange={(e) => setForm({ ...form, species: e.target.value })}
+          />
+          <input
+            type="number"
+            placeholder="Quantity"
+            value={form.quantity}
+            onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+          />
+          <button type="submit">Add Plant</button>
+        </div>
       </form>
 
       {/* Plant list */}
@@ -165,7 +167,7 @@ function App() {
           {plants.map((plant) => (
             <li className="item" key={plant.id}>
               {editingId === plant.id ? (
-                <div>
+                <div className="form-row">
                   <input
                     type="text"
                     value={editForm.genus}
@@ -199,7 +201,7 @@ function App() {
                     <button onClick={() => changeQuantity(plant, 1)}>+1</button>
                     <button onClick={() => changeQuantity(plant, -1)} disabled={plant.quantity <= 1}>-1</button>
                     <button onClick={() => startEditing(plant)}>Edit</button>
-                    <button onClick={() => handleDelete(plant.id)}>Delete</button>
+                    <button onClick={() => handleDelete(plant.id)} className="delete-button">Delete</button>
                   </span>
                 </div>
               )}
